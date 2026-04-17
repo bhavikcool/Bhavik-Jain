@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailChat - WhatsApp-style Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authScreen" class="card">
+    <h1>MailChat</h1>
+    <p>Login or sign up with email (no phone number needed).</p>
+    <form id="authForm">
+      <input id="email" type="email" placeholder="Email" required />
+      <input id="password" type="password" placeholder="Password" required minlength="6" />
+      <div class="row">
+        <button type="submit" data-mode="login">Login</button>
+        <button type="button" id="signupBtn">Sign up</button>
+      </div>
+    </form>
+    <p id="authMsg" class="muted"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <aside>
+      <div class="panelHead">
+        <h2>Chats</h2>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+      <form id="newChatForm" class="row">
+        <input id="newChatEmail" type="email" placeholder="Add chat by email" required />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="chatList"></ul>
+    </aside>
+
+    <main>
+      <div class="panelHead">
+        <h2 id="chatTitle">Select a chat</h2>
+        <div class="row">
+          <button id="callBtn" class="ghost" disabled>Call</button>
+          <button id="videoBtn" class="ghost" disabled>Video</button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="composer">
+        <form id="gifSearchForm" class="row">
+          <input id="gifQuery" type="text" placeholder="Search GIFs" />
+          <button type="submit" class="ghost">Find GIF</button>
+        </form>
+        <div id="gifResults" class="gifGrid"></div>
+
+        <form id="messageForm" class="row">
+          <input id="messageInput" type="text" placeholder="Type a message" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <template id="messageTemplate">
+    <div class="msg">
+      <div class="bubble"></div>
+      <button class="delete ghost" title="Delete message">✕</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

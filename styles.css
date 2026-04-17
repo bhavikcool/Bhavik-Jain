@@ -1,0 +1,119 @@
+:root {
+  --bg: #0b141a;
+  --panel: #202c33;
+  --accent: #00a884;
+  --text: #e9edef;
+  --muted: #8696a0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.hidden { display: none !important; }
+.card {
+  max-width: 420px;
+  margin: 10vh auto;
+  padding: 24px;
+  background: var(--panel);
+  border-radius: 12px;
+}
+input, button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+input {
+  width: 100%;
+  margin-bottom: 10px;
+  background: #111b21;
+  color: var(--text);
+}
+button {
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+button.ghost {
+  background: #2a3942;
+}
+.row { display: flex; gap: 8px; }
+.muted { color: var(--muted); min-height: 1.2em; }
+
+#app {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: 100vh;
+}
+aside {
+  border-right: 1px solid #2a3942;
+  padding: 12px;
+  background: #111b21;
+  overflow-y: auto;
+}
+main {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+}
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2a3942;
+}
+#chatList {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0;
+}
+#chatList li {
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 6px;
+  background: #202c33;
+}
+#chatList li.active { background: #2a3942; }
+.messages {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.msg { display: flex; gap: 8px; align-items: center; }
+.msg.me { justify-content: flex-end; }
+.bubble {
+  max-width: 70%;
+  padding: 10px;
+  border-radius: 10px;
+  background: #202c33;
+  overflow-wrap: anywhere;
+}
+.msg.me .bubble { background: #005c4b; }
+.bubble img { max-width: 220px; border-radius: 8px; display: block; }
+.composer {
+  border-top: 1px solid #2a3942;
+  padding: 10px;
+}
+.gifGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 6px;
+  max-height: 160px;
+  overflow: auto;
+  margin-bottom: 8px;
+}
+.gifGrid img {
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  #app { grid-template-columns: 1fr; }
+  aside { max-height: 33vh; }
+}
